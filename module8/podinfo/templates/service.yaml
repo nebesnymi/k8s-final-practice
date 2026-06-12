@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "podinfo.fullname" . }}
+  labels: {{- include "podinfo.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.ports.http.port }}
+      targetPort: {{ .Values.service.ports.http.targetPort }}
+      protocol: {{ .Values.service.ports.http.protocol }}
+      name: http
+    - port: {{ .Values.service.ports.grpc.port }}
+      targetPort: {{ .Values.service.ports.grpc.targetPort }}
+      protocol: {{ .Values.service.ports.grpc.protocol }}
+      name: grpc
+    {{- if .Values.service.metrics.enabled }}
+    - port: {{ .Values.service.metrics.port }}
+      targetPort: {{ .Values.service.metrics.targetPort }}
+      protocol: {{ .Values.service.metrics.protocol }}
+      name: http-metrics
+    {{- end }}
+  selector: {{- include "podinfo.selectorLabels" . | nindent 4 }}

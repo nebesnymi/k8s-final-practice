@@ -1,0 +1,41 @@
+# Override for production environment
+replicaCount: 3
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: podinfo.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: podinfo-tls
+      hosts:
+        - podinfo.example.com
+
+redis:
+  enabled: true
+
+hooks:
+  preInstall: true
+  postInstall: true
+  preUpgrade: true
+  postUpgrade: true
+
+tests:
+  enabled: true
+

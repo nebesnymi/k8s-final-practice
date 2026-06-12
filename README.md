@@ -1,5 +1,46 @@
 # K8S-final-practice
+s14605913
+namespace: r-devops-k8s-68869392
 
+root@alfru01:/home/bmwroot/practicum/k8s-final-practice/module8/podinfo# helm list
+NAME    NAMESPACE               REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+podinfo r-devops-k8s-68869392   5               2026-06-12 13:47:35.369632463 +0300 MSK deployed        podinfo-0.1.0   6.10.1  
+
+root@alfru01:/home/bmwroot/practicum/k8s-final-practice/module8/podinfo# helm get values podinfo
+USER-SUPPLIED VALUES:
+autoscaling:
+  enabled: true
+  maxReplicas: 8
+  minReplicas: 2
+hooks:
+  postInstall: true
+  postUpgrade: true
+  preInstall: true
+  preUpgrade: true
+ingress:
+  className: nginx
+  enabled: true
+  hosts:
+  - host: podinfo.example.com
+    paths:
+    - path: /
+      pathType: Prefix
+  tls:
+  - hosts:
+    - podinfo.example.com
+    secretName: podinfo-tls
+redis:
+  enabled: true
+replicaCount: 3
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+tests:
+  enabled: true
 
 
 ## Getting started

@@ -1,0 +1,114 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  pullPolicy: IfNotPresent
+  tag: "6.10.1"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Prometheus annotations
+metrics:
+  enabled: true
+  scrape: "true"
+  port: "9797"
+
+# Application arguments (excluding Redis-related)
+app:
+  args:
+    - --port=9898
+    - --port-metrics=9797
+    - --grpc-port=9999
+    - --grpc-service-name=podinfo
+    - --level=info
+    - --random-delay=false
+    - --random-error=false
+  env:
+    PODINFO_UI_COLOR: "#34577c"
+
+service:
+  type: ClusterIP
+  ports:
+    http:
+      port: 9898
+      targetPort: http
+      protocol: TCP
+    grpc:
+      port: 9999
+      targetPort: grpc
+      protocol: TCP
+  # Optional metrics port (not exposed by default Service)
+  metrics:
+    enabled: false
+    port: 9797
+    targetPort: http-metrics
+    protocol: TCP
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: podinfo.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+redis:
+  enabled: true
+  image:
+    repository: docker.io/redis
+    tag: "8.4.0"
+    pullPolicy: IfNotPresent
+  config:
+    maxmemory: "64mb"
+    maxmemoryPolicy: "allkeys-lru"
+    save: '""'
+    appendonly: "no"
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 50m
+      memory: 100Mi
+
+hooks:
+  preInstall: false
+  postInstall: false
+  preUpgrade: false
+  postUpgrade: false
+  preDelete: false
+  postDelete: false
+  preRollback: false
+  postRollback: false
+
+tests:
+  enabled: false

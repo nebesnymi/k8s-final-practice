@@ -1,0 +1,13 @@
+{{- if .Values.redis.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "podinfo.redis.fullname" . }}
+  labels: {{- include "podinfo.redis.labels" . | nindent 4 }}
+data:
+  redis.conf: |
+    maxmemory {{ .Values.redis.config.maxmemory }}
+    maxmemory-policy {{ .Values.redis.config.maxmemoryPolicy }}
+    save {{ .Values.redis.config.save }}
+    appendonly {{ .Values.redis.config.appendonly }}
+{{- end }}

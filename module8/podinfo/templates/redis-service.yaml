@@ -1,0 +1,15 @@
+{{- if .Values.redis.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "podinfo.redis.fullname" . }}
+  labels: {{- include "podinfo.redis.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "podinfo.redis.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: redis
+      port: 6379
+      protocol: TCP
+      targetPort: redis
+{{- end }}

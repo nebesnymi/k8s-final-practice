@@ -1,0 +1,15 @@
+{{- if .Values.tests.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "podinfo.fullname" . }}-test-timeout
+  labels: {{- include "podinfo.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: test
+      image: curlimages/curl
+      command: ["curl", "--max-time", "5", "http://{{ include "podinfo.fullname" . }}:{{ .Values.service.ports.http.port }}/delay/10"]
+{{- end }}

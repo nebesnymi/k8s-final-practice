@@ -1,0 +1,15 @@
+{{- if .Values.tests.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "podinfo.fullname" . }}-test-negative
+  labels: {{- include "podinfo.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: test
+      image: curlimages/curl
+      command: ["sh", "-c", "curl -f http://{{ include "podinfo.fullname" . }}:{{ .Values.service.ports.http.port }}/nonexistent && exit 1 || exit 0"]
+{{- end }}
