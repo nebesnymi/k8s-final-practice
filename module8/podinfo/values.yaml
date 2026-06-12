@@ -101,10 +101,10 @@ redis:
       memory: 100Mi
 
 hooks:
-  preInstall: false
-  postInstall: false
-  preUpgrade: false
-  postUpgrade: false
+  preInstall: true
+  postInstall: true
+  preUpgrade: true
+  postUpgrade: true
   preDelete: false
   postDelete: false
   preRollback: false

@@ -1,0 +1,18 @@
+{{- if .Values.hooks.postDelete }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "podinfo.fullname" . }}-post-delete
+  labels: {{- include "podinfo.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-delete
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hook
+          image: busybox
+          command: ["echo", "Post-delete hook completed"]
+{{- end }}

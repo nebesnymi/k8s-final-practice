@@ -1,0 +1,18 @@
+{{- if .Values.hooks.postRollback }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "podinfo.fullname" . }}-post-rollback
+  labels: {{- include "podinfo.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-rollback
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hook
+          image: busybox
+          command: ["echo", "Post-rollback hook completed"]
+{{- end }}
